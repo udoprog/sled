@@ -85,7 +85,6 @@
     trivial_casts,
     trivial_numeric_casts,
     unsafe_code,
-    unused_qualifications
 )]
 #![deny(
     // over time, consider enabling the following commented-out lints:

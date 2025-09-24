@@ -548,16 +548,16 @@ impl Config {
             use fs2::FileExt;
 
             let try_lock = if self.read_only {
-                file.try_lock_shared()
+                fs2::FileExt::try_lock_shared(&file)
             } else if cfg!(feature = "testing") {
                 // we block here because during testing
                 // there are many filesystem race condition
                 // that happen, causing locks to be held
                 // for long periods of time, so we should
                 // block to wait on reopening files.
-                file.lock_exclusive()
+                fs2::FileExt::lock_exclusive(&file)
             } else {
-                file.try_lock_exclusive()
+                fs2::FileExt::try_lock_exclusive(&file)
             };
 
             if let Err(e) = try_lock {
